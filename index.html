@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05080c">
+  <title>Marveldle - Adivina el personaje del MCU</title>
+  <meta name="description" content="Marveldle: adivina el personaje del Universo Cinematográfico de Marvel (Fases 1-3).">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23101a26'/%3E%3Ctext x='50' y='70' font-size='62' font-family='Georgia,serif' font-weight='700' fill='%23d8b34f' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <header class="top">
+      <button id="btn-settings" class="icon-btn" type="button" data-i18n-title="settings" data-i18n-aria-label="settings" title="Ajustes" aria-label="Ajustes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.3 7.3 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .2.3.4.5.4h4c.3 0 .5-.2.5-.4l.4-2.6c.6-.3 1.200-.6 1.700-1l2.500 1c.2.1.5 0 .6-.2l2-3.500a.5.5 0 0 0-.1-.6zM12 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z"/></svg>
+      </button>
+      <h1 class="logo"><span class="logo-text">Marveldle</span></h1>
+      <button id="btn-lang" class="lang-btn" type="button" data-i18n-title="switchLang" data-i18n-aria-label="switchLang" title="Cambiar idioma" aria-label="Cambiar idioma">
+        <span id="lang-flag" class="flag"></span><span id="lang-code" class="lang-code">ES</span>
+      </button>
+    </header>
+
+    <nav id="mode-nav" class="modes" data-i18n-aria-label="modesNav" aria-label="Modos de juego">
+      <button id="mode-classic" class="mode-btn active" type="button" data-mode="classic"><span class="mode-glyph">?</span></button>
+      <button id="mode-quote" class="mode-btn" type="button" data-mode="quote"><span class="mode-glyph">❝</span></button>
+      <button id="mode-weapon" class="mode-btn" type="button" data-mode="weapon"><span class="mode-glyph">⚔</span></button>
+      <button id="mode-emoji" class="mode-btn" type="button" data-mode="emoji"><span class="mode-glyph">☺</span></button>
+      <button id="btn-infinite" class="mode-btn infinite-btn" type="button" aria-pressed="false"><span class="mode-glyph">∞</span></button>
+    </nav>
+
+    <div class="stats-bar" role="toolbar">
+      <button id="btn-stats" class="stat-btn" type="button" data-i18n-title="statistics" data-i18n-aria-label="statistics" title="Estadísticas" aria-label="Estadísticas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z"/></svg>
+      </button>
+      <button id="btn-streak" class="stat-btn streak-btn" type="button" data-i18n-title="streak" data-i18n-aria-label="streak" title="Racha" aria-label="Racha">
+        <span class="flame" aria-hidden="true">🔥</span><span id="streak-count" class="streak-count">0</span>
+      </button>
+      <button id="btn-history" class="stat-btn" type="button" data-i18n-title="history" data-i18n-aria-label="history" title="Historial" aria-label="Historial">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 4v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2z"/></svg>
+      </button>
+      <button id="btn-help" class="stat-btn" type="button" data-i18n-title="help" data-i18n-aria-label="help" title="Ayuda" aria-label="Ayuda">
+        <span class="help-q" aria-hidden="true">?</span>
+      </button>
+    </div>
+
+    <main class="board">
+      <section id="prompt-card" class="card narrow">
+        <h2 id="prompt-title" class="prompt-title">¡Adivina el personaje de Marvel de hoy!</h2>
+        <p id="prompt-sub" class="prompt-sub">Escribe cualquier personaje para empezar.</p>
+      </section>
+
+      <div id="infinite-bar" class="infinite-bar narrow" hidden>
+        <span class="infinite-label" data-i18n="infiniteOn">Modo infinito activado</span>
+        <button id="btn-newgame" class="btn-small" type="button" data-i18n="newGame">Nueva partida</button>
+      </div>
+
+      <div id="clue" class="clue narrow" hidden></div>
+
+      <div id="search-section" class="search-section narrow">
+        <form id="guess-form" class="guess-form" autocomplete="off" novalidate>
+          <div class="input-wrap">
+            <input id="guess-input" class="guess-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest"
+                   placeholder="Escribe el nombre del personaje..." data-i18n-placeholder="placeholder" data-i18n-aria-label="placeholder" aria-label="Escribe el nombre del personaje...">
+            <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+          </div>
+          <button id="btn-submit" class="submit-btn" type="submit" data-i18n-title="submit" data-i18n-aria-label="submit" title="Adivinar" aria-label="Adivinar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5l12 7-12 7z"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <p id="played-count" class="played-count narrow"></p>
+      <p id="yesterday" class="yesterday narrow"></p>
+
+      <div id="results" class="results" aria-live="polite"></div>
+      <div id="victory" class="victory narrow" hidden></div>
+    </main>
+
+    <footer class="footer">
+      <span data-i18n="footer">Creador S3Marc</span>
+    </footer>
+  </div>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button id="modal-close" class="modal-close" type="button" data-i18n-aria-label="close" aria-label="Cerrar">×</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <noscript><p class="noscript">Marveldle necesita JavaScript / Marveldle needs JavaScript.</p></noscript>
+
+  <script src="i18n.js" charset="utf-8"></script>
+  <script src="characters.js" charset="utf-8"></script>
+  <script src="app.js" charset="utf-8"></script>
+</body>
+</html>
